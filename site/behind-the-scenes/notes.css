@@ -1,0 +1,102 @@
+@font-face{font-family:Writing;src:url(../gift/Caveat.ttf);font-display:swap}
+:root{--red:#ae482a;--gold:#dc9639;--wash:#bddcd6;--pen:#1e4455}
+:root.night{--red:#ffa47a;--gold:#edc37d;--wash:#32627a;--pen:#deebee}
+body{position:relative;isolation:isolate}
+body:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:url(../gift/grain.svg);opacity:.075;mix-blend-mode:multiply}
+main{width:min(86%,1090px);margin:clamp(35px,4vw,70px) auto clamp(85px,9vw,140px)}
+h1{font-size:clamp(50px,7vw,100px);text-align:center;max-width:none;margin-bottom:clamp(50px,6.6vw,102px)}
+h2{font-size:clamp(35px,3.8vw,54px);line-height:1.07;text-wrap:pretty}
+p{font-size:clamp(17px,1.35vw,19px);text-wrap:pretty}
+p:last-child{margin-bottom:0}
+article,aside{display:grid;align-items:center;gap:clamp(30px,5vw,78px);grid-template-columns:1fr 1.28fr}
+article+article,aside+article,section,section+article,aside{margin-top:clamp(80px,9vw,138px)}
+figure{margin:0;min-width:0}
+:is(#blur,#flight,#snow,#ticket,#radio){grid-template-columns:1.28fr 1fr}
+:is(#blur,#flight,#snow,#ticket,#radio) figure{grid-area:1/1}
+.tools{position:absolute;width:0;height:0}
+.sketch{display:block;width:100%;height:auto;color:var(--pen);stroke-width:2.35;overflow:visible}
+.pencil{filter:url(#pencil)}
+.annotation,.lettering{font:500 27px/1 Writing,cursive}
+.annotation{color:var(--red)}
+.sketch text{stroke:none}
+.annotation text,text.annotation{fill:currentColor}
+.annotation path{stroke-width:1.9}
+#blur:not([data-view=columns]) .columns,#blur[data-view=blink] .smooth-blur{display:none}
+#blur[data-view=blink] .quiet{fill:#fff9e7}
+.pause,.closing{margin:clamp(84px,10vw,150px) auto;text-align:center;text-wrap:balance}
+.pause p{margin:0;text-wrap:balance}
+.pause blockquote,.closing{font:440 clamp(30px,3.8vw,52px)/1.16 Fraunces,Georgia,serif;letter-spacing:-.025em}
+.pause blockquote{margin:.5em auto;max-width:22ch}
+.pause em{display:inline-block;font:500 1.65em/1.2 Writing,cursive;color:var(--red);transform:rotate(-3deg)}
+.closing{max-width:32ch;font-size:clamp(24px,2.7vw,36px);color:var(--ink)}
+#gather{margin-top:22px}
+#gather[data-view=gathered] .lights use{transform:translate(var(--dx,0px),var(--dy,0px))}
+@media(prefers-reduced-motion:no-preference){
+  .lights use{transition:transform 1.2s cubic-bezier(.35,.03,.24,1)}
+  .lights use:nth-child(3n){transition-duration:1.55s}
+  .lights use:nth-child(4n){transition-duration:.95s}
+}
+.rig{transform-origin:343px 203px}
+[data-view=early] .rig{transform:translateX(-104px) scale(.5)}
+[data-view=early] .sunset,[data-view=early] .glints{transform:translateX(300px)}
+.night .daylight,:root:not(.night) .moonlight,[data-view=front] .behind,
+[data-view=early] .later,[data-view=now] .earlier,#snow:not([data-view=bug]) .fault,#snow:not([data-view=front]) .brought{display:none}
+#snow .pencil,#ticket .pencil,.stub,.keys .pencil{color:#244557;stroke:currentColor}
+.options{display:flex;justify-content:center;align-items:center;gap:clamp(18px,2.1vw,36px);font:500 15px/1.3 -apple-system,BlinkMacSystemFont,sans-serif}
+figcaption{margin-top:16px}
+.options button,#tear span{padding:12px 0;min-height:44px;color:var(--sub);position:relative}
+.options button:hover{color:var(--ink)}
+.options button[aria-pressed=true],#tear span{color:var(--accent)}
+.options button[aria-pressed=true]:after,#tear span:after{content:"";position:absolute;inset:auto -3px 4px;height:4px;border-top:2px solid currentColor;border-radius:50%;transform:rotate(-2deg)}
+#launch[data-view=early] .sound-study{transform:translateX(-217px)}
+#launch[data-view=early] .keys-study{transform:translateX(217px)}
+#launch[data-view=early] .ready-note,#launch[data-view=now] .wait-note{display:none}
+#launch-caption{display:block;color:var(--sub);font-size:15px;text-align:center;margin:10px auto 0;text-wrap:balance}
+#skies{text-align:center}
+.studies{margin:40px auto 0;max-width:970px;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,3.4vw,56px);font:500 clamp(23px,2.2vw,30px)/1.15 Writing,cursive}
+.studies .sketch{margin-bottom:12px}
+.studies button[aria-pressed=true]:after{inset-inline:25%;border-color:var(--red)}
+.observations{max-width:57ch;margin:26px auto 0;min-height:6em}
+.observations p{margin:0;text-wrap:balance}
+#tear{width:100%;font-size:15px;font-weight:500}
+#tear span{display:inline-block;margin-top:12px}
+.stub{transform-origin:370px 248px}
+#tear[aria-pressed=true] .stub{transform:translate(28px,18px) rotate(9deg)}
+@media(prefers-reduced-motion:no-preference){
+  #tear[aria-pressed=true] .stub{animation:detach .42s ease-out}
+}
+@keyframes detach{
+  from{transform:rotate(0)}
+  55%{transform:rotate(11deg)}
+  to{transform:translate(28px,18px) rotate(9deg)}
+}
+@media(hover:hover){#tear[aria-pressed=false]:hover .stub{transform:rotate(4deg)}}
+.keys{max-width:690px;margin-inline:auto;grid-template-columns:150px 1fr;gap:28px}
+.keys p{margin:0;font:500 23px/1.18 Writing,cursive;color:var(--sub);transform:rotate(-1deg)}
+@media(max-width:820px){
+  main{width:min(87%,570px)}
+  article,:is(#blur,#flight,#snow,#ticket,#radio){grid-template-columns:1fr;gap:22px}
+  :is(#blur,#flight,#snow,#ticket,#radio) figure{grid-area:auto}
+  #start figure{grid-row:1;margin-top:0}
+  h1{margin-bottom:28px}
+  figure{margin-top:10px}
+  .options:not(.studies){font-size:14px;gap:16px}
+  .studies{grid-template-columns:repeat(2,1fr);margin-top:18px}
+  .studies .sketch{margin:0 auto 5px;max-width:175px}
+  .keys{grid-template-columns:1fr;gap:14px;text-align:center}
+  .keys svg{width:132px;margin:auto}
+  .keys p{font-size:21px}
+}
+
+article canvas{position:static;width:100%;height:auto;display:block}
+.sounds{display:flex;justify-content:center;gap:32px}
+.sounds button{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:500;min-height:44px;color:var(--accent)}
+.sounds button:before{content:"";width:13px;height:15px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.sounds [aria-pressed=true]:before{clip-path:inset(5% 0)}
+.sounds button:hover{text-decoration:underline;text-underline-offset:5px}
+.audio-status{display:block;text-align:center;color:var(--sub)}
+[aria-controls="moon"][aria-pressed=false] .moon-count{display:none}
+#flight .options{flex-wrap:wrap;row-gap:0}
+@media(max-width:370px){
+  #flight .options{gap:0 12px;font-size:13px}
+}

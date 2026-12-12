@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Behind the scenes · Hush for Mac">
+  <meta property="og:description" content="How a keyboard cleaner turned into a quiet moment with a letter, a flock of birds and a handful of fireflies. Sketches and stories from the making of Hush.">
+  <meta property="og:image" content="https://mars-den.github.io/hush-releases/share.png">
+  <meta property="og:image:alt" content="Hush for Mac with a pigeon asleep on a keyboard beside a sealed letter">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="../appearance.js"></script>
+  <script defer src="../flight.js"></script>
+  <title>Behind the scenes · Hush for Mac</title>
+  <meta name="description" content="How a keyboard cleaner turned into a quiet moment with a letter, a flock of birds and a handful of fireflies. Sketches and stories from the making of Hush.">
+  <link rel="stylesheet" href="../home.css">
+  <link rel="stylesheet" href="notes.css">
+  <script defer src="notes.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" data-page href="../index.html"><img src="../keyboard.svg" alt="" width="62" height="38">Hush</a>
+  <nav aria-label="Hush">
+    <a data-page href="../index.html">Back to Hush</a>
+    <button id="light" aria-label="Switch to moonlight">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></svg>
+    </button>
+  </nav>
+</header>
+<main>
+  <svg class="tools" aria-hidden="true">
+    <defs>
+      <filter id="pencil" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".085" numOctaves="3" seed="12" result="tooth"/>
+        <feDisplacementMap in="SourceGraphic" in2="tooth" scale="3.1" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <pattern id="shade" width="7" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+        <path d="M1 0L.3 9" stroke="currentColor" opacity=".49" stroke-width="1.25"/>
+      </pattern>
+      <path id="gull" d="M-25 -7Q-7 -10 0 1Q4 -10 23 -15Q5 -7 0 2Q-8 -7 -25 -7Z"/>
+      <path id="spark" d="M0 -9Q1 -1 6 0Q1 1 0 9Q-1 1 -6 0Q-1 -1 0 -9Z"/>
+    </defs>
+  </svg>
+  <h1>Behind the scenes.</h1>
+  <article id="start">
+    <div>
+      <h2>Why a keyboard cleaner?</h2>
+      <p>The app I used to clean my keyboard felt a bit soulless. I could’ve lived with that if it worked. Sometimes I’d start wiping before it had paused the keys. Sometimes it gave them back to me halfway through.</p>
+      <p>I tried the alternatives. Somewhere in the process I realised I cared enough about this to make my own.</p>
+      <p>So I started making Hush for myself. Very simple settings, no themes. I wanted it to feel well made and welcoming, even if I was only going to see it for a few seconds.</p>
+    </div>
+    <figure>
+      <svg class="sketch" viewBox="0 0 560 365" role="img" aria-label="An early idea, sketched from memory. A pigeon perched on the Hush strip with a sealed letter in its beak.">
+        <g class="pencil" stroke="#234356">
+          <path d="M37 265q182-7 475 1l2 56-474-1Z" fill="var(--wash)" stroke="none"/>
+          <path d="M25 267q199-6 506-1m-2 57q-282-4-503 0m93 7 162-1m121-69 82-1" stroke="var(--pen)" stroke-width="2"/>
+          <g fill="#fff9e6">
+            <path d="M83 281l31-1q6 0 6 7l-1 18q0 5-6 5H83q-5 0-5-6l-1-17q0-6 6-6Z"/>
+            <path d="M440 280l31 1q5 0 5 5v17q0 7-6 7h-31q-6 0-6-6v-17q0-7 7-7Z"/>
+          </g>
+          <g fill="#234356" class="lettering" font-size="21">
+            <text x="89" y="302" font-size="20">⌘</text><text x="445" y="302" font-size="20">⌘</text>
+            <text x="276" y="301" text-anchor="middle" fill="var(--pen)">A little time away.</text>
+          </g>
+          <path d="M200 259q52-6 118 1l-9 5-129-2Z" fill="#627781" opacity=".27" stroke="none"/>
+          <path d="M228 213l9 36-9 15m8-15 17 10 5 7m-23-15 5 12m35-49-2 34-8 16m8-16 20 12 3 6m-22-16 6 13" stroke="#b65c39" stroke-width="4"/>
+          <path d="M200 174q-84 37-138 73l27 2 4 6 112-30" fill="#557384"/>
+          <path d="M76 244q48-25 98-43m-70 44 59-21" stroke="#b9c9cc" stroke-width="2"/>
+          <path d="M143 197C187 175 235 151 257 116C270 96 255 83 274 59C295 33 341 42 347 75Q349 87 343 100C331 122 365 154 342 197C322 236 248 251 202 225Q179 212 143 197Z" fill="#a5bec7"/>
+          <path d="M278 60q26-30 58-4 18 16 6 46-8 18 4 40-28 29-78 3l-21-15q23-19 18-44Z" fill="#496276" stroke="none"/>
+          <path d="M258 117q29 27 72 12m-78-2q23 27 81 15" stroke="#509c94" stroke-width="9"/>
+          <path d="M265 139q29 21 73 11m-59-35q16 12 42 8" stroke="#93728b" stroke-width="6"/>
+          <path d="M273 61q26-33 59-9 23 16 10 51-5 13 3 31m-53-77q12-8 24-3m-59 70q36 28 76 12" stroke-width="1.8"/>
+          <path d="M302 183q-18 46-99 39l-61-24q57-18 104-64" fill="url(#shade)" opacity=".55" stroke="none"/>
+          <path d="M270 148C226 124 185 178 107 225Q165 226 216 213C286 196 292 160 270 148Z" fill="#809fac"/>
+          <path d="M231 147q-5 36 27 48m-53-35q-8 31 22 48" stroke="#344f63" stroke-width="10"/>
+          <path d="M272 173q-15 18-31 18m-33 9-45 16m30-30-53 34m47-20-35 18m161-44q3 14-10 29m19-23-4 11" stroke-width="1.7"/>
+          <circle cx="323" cy="76" r="9" fill="#f3b35a"/><circle cx="325" cy="76" r="4" fill="#193f50"/><circle cx="323" cy="74" r="1.6" fill="#fffaf0" stroke="none"/>
+          <g transform="translate(358 92) rotate(13)">
+            <path d="M0 0h119l-1 81L1 83Z" fill="#fff9e9"/>
+            <path d="M1 82l53-45q6-5 12 0l52 44" fill="#f0ddba"/>
+            <path d="M0 0l56 49q5 4 10-1l53-48Z" fill="#fff8e6"/>
+            <path d="M9 10l45 44m17-5 38-34" stroke-width="1.3" opacity=".6"/>
+            <path d="M50 46q1-12 11-11 13-1 12 12 0 10-13 11-12-1-10-12Z" fill="#b84c42" stroke="#84372d"/>
+            <circle cx="61" cy="46" r="7" stroke="#ed9271" stroke-width="1.4"/>
+          </g>
+          <path d="M344 80l25 15-27 4 8-8Z" fill="#dc9049"/>
+          <path d="M342 80q10-2 11 8l-9 3" fill="#fffae5"/>
+        </g>
+        <g class="annotation" transform="rotate(-6 130 74)">
+          <text x="24" y="74">we’ll get to the pigeon</text>
+          <path d="M119 86q29 46 109 26m-16-6 17 6-14 12"/>
+        </g>
+      </svg>
+    </figure>
+  </article>
+  <article id="blur" data-view="columns">
+    <div>
+      <h2>What was the hard part?</h2>
+      <p>The blur. It was the only thing that made Hush look different at the time. I remember thinking, <q>Oh God, I have to get this right. I cannot mess this up even a little bit.</q></p>
+      <p>No matter what we tried, it bunched up in chunks or vertical columns. Once we got it smooth, it flickered when the app opened or closed.</p>
+      <p>After all that, the rest felt easy by comparison. It made me want to keep going. It was like therapy.</p>
+    </div>
+    <figure>
+      <svg class="sketch" viewBox="0 0 560 345" role="img" aria-label="A reconstruction of the blur over a mountain landscape. Compare the columns, a single frame of the flicker and the smooth result.">
+        <defs>
+          <clipPath id="screen"><rect x="44" y="41" width="472" height="264" rx="8"/></clipPath>
+          <linearGradient id="mist" x2="0" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient>
+          <mask id="fade"><rect x="40" y="180" width="480" height="126" fill="url(#mist)"/></mask>
+          <filter id="soft" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="13"/></filter>
+          <g id="hills" stroke="none">
+            <path fill="#f5dab0" d="M0 0h560v345H0Z"/>
+            <circle cx="345" cy="143" r="53" fill="#efac49"/>
+            <path fill="#95b5b5" d="M0 168l90-57 48 34 39-12 79 53 131-61 8 6 73-43 92 50v240H0Z"/>
+            <path fill="#568995" d="M0 236l144-78 138 61 66-17 80-50 132 64v164H0Z"/>
+            <path fill="#305b71" d="M0 204q67-32 119 7l62 32 41-28 96 50 91-56 34 12 69-41 48 3v202H0Z"/>
+            <path fill="#163d53" d="M0 251l118 21 36-7 126 36 134-48 59 12 87-49v150H0Z"/>
+          </g>
+        </defs>
+        <g clip-path="url(#screen)">
+          <use href="#hills"/>
+          <g class="smooth-blur" mask="url(#fade)">
+            <use href="#hills" filter="url(#soft)"/>
+            <rect x="0" y="160" width="560" height="166" fill="#fdf9e7" opacity=".66" stroke="none"/>
+          </g>
+          <g class="columns" mask="url(#fade)" stroke="none">
+            <path fill="#17435c" opacity=".55" d="M45 171h39v144H45ZM141 171h18v144h-18ZM215 171h45v144h-45ZM346 171h35v144h-35ZM474 171h43v144h-43Z"/>
+            <path fill="#fffbe7" opacity=".6" d="M84 171h37v144H84ZM160 171h32v144h-32ZM275 171h58v144h-58ZM391 171h51v144h-51Z"/>
+          </g>
+          <g fill="#fffaed" stroke="#203f53" stroke-width="1.4">
+            <rect x="115" y="256" width="34" height="26" rx="4"/><rect x="411" y="256" width="34" height="26" rx="4"/>
+          </g>
+          <g fill="#193f50" font-size="18"><text x="124" y="275">⌘</text><text x="420" y="275">⌘</text>
+            <text class="quiet lettering" x="280" y="277" text-anchor="middle">A little time away.</text>
+          </g>
+        </g>
+        <g class="pencil" stroke-width="3">
+          <path d="M43 52q-1-12 13-12l451 1q11 0 10 13l-1 238q0 15-12 14l-448 1q-13 0-12-14Z"/>
+          <path d="M37 148v141q-2 25 25 24l392-2m-348 6 188 2m230-84-1-133" stroke-width="1.4"/>
+        </g>
+        <g class="annotation columns" transform="rotate(-7 105 27)">
+          <text x="4" y="28">why columns?</text>
+          <path d="M19 38Q-17 182 74 223m-18 2 18-2-9-15"/>
+        </g>
+      </svg>
+      <figcaption class="options" role="group" aria-label="Blur sketches">
+        <button data-view="columns" aria-pressed="true">Columns</button>
+        <button data-view="blink" aria-pressed="false">One bad frame</button>
+        <button data-view="smooth" aria-pressed="false">Fixed</button>
+      </figcaption>
+    </figure>
+  </article>
+  <div class="pause">
+    <p>Somewhere in the middle of making Hush, I caught myself thinking,</p>
+    <blockquote>“Wait a second. This is actually really calming.”</blockquote>
+    <p>And then, <em>“Wouldn’t it be nice…”</em></p>
+  </div>
+  <article id="pigeon">
+    <div>
+      <h2>What did you imagine?</h2>
+      <p>I don’t really think in words, so I couldn’t tell you the rest of that sentence. I could hear what would eventually become Open sky.</p>
+      <p>I imagined a pigeon landing on the strip at the bottom of the screen and delivering a letter while you relaxed. Themes hadn’t even occurred to me yet. The delivery was the whole idea.</p>
+      <p>That pigeon gave Hush much of its character. Its spirit lives on in Gift Studio, where you get to send the letter.</p>
+    </div>
+    <figure>
+      <svg class="sketch" viewBox="0 0 560 314" role="img" aria-label="A pencilled flight path ends at a sealed letter addressed to you.">
+        <g class="pencil">
+          <path d="M20 88C99 211 228 54 133 53C49 51 84 239 248 212" stroke-dasharray="6 10"/>
+          <g transform="translate(173 86) rotate(-8)" stroke="#264257">
+            <path d="M0 0h317l-3 192-317-3Z" fill="#ead7b6"/>
+            <path d="M-1 188l136-92q20-15 42 1l137 95Z" fill="#faf0d7"/>
+            <path d="M0 0l144 116q16 11 31 0L317 0Z" fill="#fff9e8"/>
+            <path d="M12 17l125 103m54-10 114-99M9 181l72-46m198 28 24 18" stroke-width="1.5" opacity=".6"/>
+            <path d="M130 112c-1-17 9-24 26-23q26-1 28 25-2 26-27 26-29 0-27-28Z" fill="#af453f" stroke="#782e30"/>
+            <circle cx="157" cy="114" r="19" stroke="#ee9c79"/>
+            <text x="150" y="123" font-size="29" font-style="italic" fill="#7e2c29">h</text>
+            <text x="158" y="65" text-anchor="middle" class="lettering" fill="#264257">For you</text>
+          </g>
+        </g>
+        <g class="annotation" transform="rotate(-6 138 264)">
+          <text x="53" y="273">special delivery</text>
+          <path d="M222 273q51 12 92-41m-14 4 15-6-2 20"/>
+        </g>
+      </svg>
+    </figure>
+  </article>
+  <article id="flight" data-view="sky">
+    <div>
+      <h2>Teaching birds to fly.</h2>
+      <p>Open sky was the first theme. A few birds passing overhead felt so right that I started thinking about other skies.</p>
+      <p>Some of that feeling goes back to Studio Ghibli’s <cite>Laputa</cite> and two games I played on my phone as a kid. I can’t remember either name. One was about throwing weapons. In the other, you’d glide. I still remember the sound of the wind.</p>
+      <p>In Open sky, a bird is just two curved strokes. Summer’s three gulls started as a still sketch. I liked the tilt of their wings, so they come back to that shape whenever they glide.</p>
+    </div>
+    <figure>
+      <canvas width="1120" height="552" role="img" aria-label="A flock crossing the clouds in Open sky. Compare it with the original Summer sketch, the wingbeats and the gulls in flight."></canvas>
+      <figcaption class="options" role="group" aria-label="Flight study">
+        <button data-view="sky" aria-pressed="true">Open sky</button>
+        <button data-view="still" aria-pressed="false">Sketch</button>
+        <button data-view="beats" aria-pressed="false">Wingbeats</button>
+        <button data-view="flight" aria-pressed="false">Take flight</button>
+      </figcaption>
+    </figure>
+  </article>
+  <article id="boat" data-view="now">
+    <div>
+      <h2>The website got the better boat. Again.</h2>
+      <p>Summer started in the app. Drawing it again for this site gave the boat a bigger sail, a red pennant and a much longer reflection.</p>
+      <p>That boat sailed back to the Mac. We spent a while watching it and realised the sails kept going still for five seconds at a time.</p>
+      <p>We let the wind catch the small sail first, then the big one. And here we are, borrowing the boat from the app again.</p>
+    </div>
+    <figure>
+      <svg class="sketch" viewBox="0 0 560 336" role="img" aria-label="Summer sailboat study, from a small boat in open water to a full sail with a pennant and three gulls.">
+        <g class="pencil">
+          <g class="sunset">
+            <g class="moonlight">
+              <path d="M92 90a45 45 0 1 0 50 62q-58 11-50-62Z" fill="#ffe3a2" stroke="#ffe3a2"/>
+              <use href="#spark" x="146" y="106"/><use href="#spark" x="47" y="145"/>
+            </g>
+            <g class="daylight">
+            <path d="M61 215C40 128 157 118 155 206Q118 220 61 215" fill="#ecb251" stroke="none"/>
+            <path d="M60 198C60 129 154 136 153 197M56 185q8-30 38-37m-23-8-11-15m39 9-1-20m23 24 6-14m14 25 14-13m-100 28-17-10" stroke="var(--gold)" stroke-width="1.6"/>
+            </g>
+          </g>
+          <path d="M9 205q48-12 106-5t103 3q40-10 91-1t112 0q68-11 132 6l-34 7 11 12-47 4 11 8-88 4 15 11-128 5 31 11-93 2 21 9-112-6 34-10-66-5 24-11-67-2 24-11-55-8 43-7Z" fill="var(--wash)" stroke="none"/>
+          <path d="M6 206c70-21 137 11 203-3s135 15 216-2q66-11 127 7M33 215q28-6 62-2m59 9q28 2 74-5m-8 23q18-4 44-1m-223 9q32 5 50-1m84 10 54-3m205-34q26-5 62 2m-42 14 29-1m-421-5 32 2m17 24 19 1m130-33 10 1m149 32 20-2" stroke-width="1.7"/>
+          <path d="M34 211q34-9 96-3m25 2 37-2m21-9 18-3m201 2q49-7 82 0m-328 44 14-1m56 26 34-2" opacity=".55" stroke-width="1.2"/>
+          <path class="glints" d="M74 210h67l-51 9 40 1m-45 8 52 3-37 5m-20 4 49 1-27 4m9 9 13-1" stroke="var(--gold)" stroke-width="3"/>
+          <g class="later">
+            <use href="#gull" transform="translate(178 110) rotate(9) scale(.8)"/>
+            <use href="#gull" transform="translate(224 83) scale(.6)"/>
+            <use href="#gull" transform="translate(153 62) rotate(18) scale(.44)"/>
+          </g>
+          <g class="rig">
+            <path d="M248 188q84 11 190-1l-28 22q-80 8-136 0Z" fill="#255269"/>
+            <path d="M259 194q94 10 162-1" stroke="#fff1ce" stroke-width="3.5"/>
+            <path d="M343 190 342 37m-3 6 1 145"/>
+            <path d="M334 62Q274 107 264 174q32 7 69 4Z" fill="#fffae7"/>
+            <path d="M332 66q-17 63-55 105l51 5Z" fill="url(#shade)" opacity=".55" stroke="none"/>
+            <path d="M327 76q-44 35-56 89m10 5 44 3m-46-56 23-33m27-19 6-7" stroke-width="1.35"/>
+            <path d="M351 73q53 42 65 103-24 5-64 4Z" fill="#53888e"/>
+            <path d="M355 88q48 38 57 84l-56 5Z" fill="url(#shade)" stroke="none"/>
+            <path d="M355 78q51 43 63 94m-9-5-5-15m-38 25 41-4" stroke-width="1.2"/>
+            <path d="M338 190 245 189l26 22m-5 5q72 4 134-1M349 58l82 129M340 52l-92 136" stroke-width="1.25"/>
+            <path class="later" d="M339 39q-18-5-43 8l43 8Z" fill="#d66544" stroke="#ad5139"/>
+            <path d="M284 222q44 3 114-1m-121 7 80 2m23-1 20-1m-107 8 88 1" stroke-width="2.1"/>
+            <path class="later" d="M341 243l-45 1m69 0 20 1m-54 8 36 2m-63 2 16-1m13 8 17-1m-5 7 11 2" stroke-width="2.2"/>
+          </g>
+        </g>
+        <g class="later annotation">
+          <text x="390" y="52" transform="rotate(-6 390 52)">more sail!</text>
+          <path d="M462 61q8 43-51 61m9-14-10 15 18-1"/>
+          <text x="112" y="319" transform="rotate(-4 112 319)">a longer reflection</text>
+          <path d="M289 302q34-4 39-27m-9 6 10-8 3 12"/>
+        </g>
+        <text class="earlier annotation" x="290" y="104" transform="rotate(-4 290 104)">a bit lost at sea</text>
+      </svg>
+      <figcaption class="options" role="group" aria-label="Summer sketches">
+        <button data-view="early" aria-pressed="false">Earlier</button>
+        <button data-view="now" aria-pressed="true">Summer now</button>
+      </figcaption>
+    </figure>
+  </article>
+  <article id="snow" data-view="bug">
+    <div>
+      <h2>It snowed through a window.</h2>
+      <p>A window makes a good shelf for cherry petals, autumn leaves and snow. At least it did until one window slid behind another.</p>
+      <p>The leaf showed through. So did the very top of the snowdrift. Hush now checks how much of the weather you can actually see, right down to the last flake.</p>
+    </div>
+    <figure>
+      <svg class="sketch" viewBox="0 0 540 354" role="img" aria-label="Two windows with a leaf and a drift of snow on the back one. Compare how they overlap.">
+        <defs>
+          <g id="ledge">
+            <path d="M66 159q7-25 34-18 17-28 55-17 20-8 40-3 27-16 51-3 33-15 58 2 36-9 58 9 23 0 34 25Q233 163 66 159Z" fill="#fffcf4" stroke="#315164"/>
+            <path d="M79 152q15-9 38-4m-9-13 12-4m55 12 23-5m30 7 12-1m83-15 12 3m-95 20 73-3" stroke="#92b9c9"/>
+            <path d="M212 134q25-9 38-39c-23-20-61 7-38 39Z" fill="#cd7943" stroke="#6b422d"/>
+            <path d="M232 104q-13 10-28 39m16-25-3-9m-3 17 13-4" stroke="#6b422d" stroke-width="1.7"/>
+          </g>
+          <g id="back">
+            <path d="M62 168q1-10 15-10l307-5q16 0 16 15l4 103q0 12-13 12l-312 6q-14 0-14-12Z" fill="#aad0be"/>
+            <path d="M65 190l334-6M68 275l2 9 295-6M69 199l1 64" stroke="#365f57" stroke-width="1.5"/>
+            <path d="M86 175h1m11-1h1m11 0h1" stroke="#35695f" stroke-width="6"/>
+            <use href="#ledge"/>
+          </g>
+          <g id="front">
+            <path d="M158 68q0-12 15-11l298 6q14 1 13 13l-4 129q0 12-14 12l-300-6q-11 0-10-12Z" fill="#86b2c8"/>
+            <path d="M159 86l324 6m-14-23-269-6m275 33-3 104m-280 7 260 6" stroke="#34596b" stroke-width="1.5"/>
+            <path d="M179 72h1m11 0h1m11 0h1" stroke="#315164" stroke-width="6"/>
+            <path d="M165 94l312 7-3 110-313-8Z" fill="url(#shade)" opacity=".16" stroke="none"/>
+          </g>
+        </defs>
+        <g class="pencil">
+          <path d="M39 54l-9 20m34-37L49 74m49-46L85 59m-21 23-9 27m67-69-8 21m24-33-5 12m-32 31-4 9m-7 12-4 10" stroke="#629eb1"/>
+          <path d="M40 95q-20 27-5 27t5-27ZM68 269q-17 30-3 31t3-31Zm52 21q-12 20-2 22t2-22Z" fill="#95c7d2" stroke="#498295"/>
+          <use href="#back"/>
+          <use href="#front"/>
+          <use class="fault" href="#ledge"/>
+          <use class="brought" href="#back"/>
+          <path class="fault" d="M180 110c9-41 88-38 87 4s-92 59-89-3q4-23 32-29" stroke="var(--red)" stroke-width="2.1"/>
+        </g>
+        <g class="annotation fault">
+          <text x="281" y="33" transform="rotate(-5 281 33)">how did you get here?</text>
+          <path d="M273 24q-44 2-46 46l-10-11m10 11 10-11"/>
+        </g>
+        <g class="annotation">
+          <text class="behind" x="221" y="337" transform="rotate(-3 221 337)">the back window</text>
+          <text class="brought" x="221" y="337" transform="rotate(-3 221 337)">now in front</text>
+          <path d="M211 329q-34 2-44-31m-4 10 4-10 10 6"/>
+        </g>
+      </svg>
+      <figcaption class="options" role="group" aria-label="Window layering">
+        <button data-view="bug" aria-pressed="true">The bug</button>
+        <button data-view="fix" aria-pressed="false">The fix</button>
+        <button data-view="front" aria-pressed="false">Bring forward</button>
+      </figcaption>
+    </figure>
+  </article>
+  <section id="skies" aria-labelledby="skies-title">
+    <h2 id="skies-title">A few ways to fill the sky.</h2>
+    <div class="studies options" role="group" aria-label="Choose a theme to read its design note">
+      <button aria-pressed="true" aria-controls="flies">
+        <svg class="sketch" viewBox="0 0 220 168" aria-hidden="true">
+          <g class="pencil">
+            <path d="M80 30q-5-10 7-11l56 1q8 1 4 14l-2 9q20 13 15 38l-4 54q-2 11-19 10l-52-2q-15-1-15-14l-2-63q0-17 15-25Z" fill="#284c55"/>
+            <path d="M81 21l64 3m-64 4 65 3M79 35l68 3m-68 5 66 1" stroke="#b48146" stroke-width="4"/>
+            <path d="M79 70q-3-13 9-17m-11 26 1 31m62 28q8-1 8-11m2-18-1 11" stroke="#bad3c0"/>
+            <g stroke="#ffdf73" fill="#fff4b1">
+              <use href="#spark" x="106" y="66"/><use href="#spark" x="131" y="95"/><use href="#spark" x="95" y="115"/>
+              <path d="M120 120h1m-15-32h.2m29-27h1M49 66h1m120-35h1" stroke-width="5"/>
+            </g>
+            <path d="M64 149q56-1 103 2m-87 5h42M52 82c-31-9-20-43 8-46m102 40q29-11 23-38" stroke-dasharray="3 7"/>
+          </g>
+        </svg>
+        Fireflies
+      </button>
+      <button aria-pressed="false" aria-controls="birds">
+        <svg class="sketch" viewBox="0 0 220 168" aria-hidden="true">
+          <g class="pencil">
+            <circle cx="142" cy="70" r="44" fill="#efb556" stroke="none"/>
+            <path d="M42 123c-30-5-22-35 3-34q10-38 51-17c15-14 41-6 44 14q35-2 35 33Z" fill="#aeced6"/>
+            <path d="M82 116q10-22 35-12 18-31 45-4 34-2 31 30l-126 4q-3-17 15-18Z" fill="#fff9e7" stroke="#426674"/>
+            <path d="M19 140q65-4 100-1m16 0 41-2M87 149l55-1M59 83q7-11 20-9" stroke-width="1.5"/>
+            <use href="#gull" transform="translate(87 42) rotate(-8)"/>
+            <use href="#gull" transform="translate(45 62) scale(.56)"/>
+            <use href="#gull" transform="translate(146 55) rotate(12) scale(.66)"/>
+          </g>
+        </svg>
+        Open sky
+      </button>
+      <button aria-pressed="false" aria-controls="stars">
+        <svg class="sketch" viewBox="0 0 220 168" aria-hidden="true">
+          <g class="pencil">
+            <path d="M31 125C11 73 54 28 91 25q90-16 104 90l-33 10-40-3-40 14Z" fill="#244665"/>
+            <g stroke="#ffe0a2" fill="#fff3ba">
+              <use href="#spark" x="59" y="82"/><use href="#spark" x="114" y="48"/><use href="#spark" x="141" y="93"/>
+              <path d="M103 96l50-53m-32 25 42-32m-32 32 19-16" stroke-width="1.6"/>
+              <path d="M81 55h.5m76 17h1m-78 35h1m13-40h.5m-53 31h.5m133-6h.5" stroke-width="4"/>
+            </g>
+            <path d="M17 133q28-3 49-20l33 12 45-23 61 34-82 7-88-4Z" fill="var(--sky)"/>
+            <path d="M105 132l41-24 47 26-75 3Z" fill="url(#shade)" stroke="none"/>
+            <path d="M52 151l91-2m-72-6 86 1"/>
+          </g>
+        </svg>
+        Night sky
+      </button>
+      <button aria-pressed="false" aria-controls="moon">
+        <svg class="sketch" viewBox="0 0 220 168" aria-hidden="true">
+          <g class="pencil">
+            <path d="M161 92q-14 57-74 41C30 115 42 39 98 27q62-10 63 65Z" fill="#f3d996"/>
+            <path d="M139 35Q82 22 74 75q-6 36 42 60-52-2-62-40-17-48 38-68 25-8 47 8Z" fill="url(#shade)" stroke-width="1"/>
+            <path d="M120 46q20 2 25 20m-43 48q11 6 19 2m-52-76Q44 56 50 89m83 38 11-6" stroke-width="1.6"/>
+            <g stroke="#af8446" stroke-width="1.6">
+              <circle cx="99" cy="57" r="8"/><circle cx="118" cy="88" r="14"/><circle cx="128" cy="66" r="3"/><circle cx="91" cy="103" r="5"/>
+            </g>
+            <use href="#spark" x="172" y="50"/><use href="#spark" x="36" y="111"/>
+            <g class="annotation moon-count" transform="translate(134 29) rotate(-8)">
+              <text font-size="18">1,000</text>
+              <path d="M-1 -3l35 -6"/>
+              <text x="37" y="-3" font-size="22">1,001</text>
+            </g>
+            <path d="M69 147l88-2m-65 9 39-2m41-40 19-7m-28 18 10 7M43 40l-9-9"/>
+          </g>
+        </svg>
+        Moon
+      </button>
+    </div>
+    <div class="observations" aria-live="polite">
+      <div id="flies">
+        <p>At first the fireflies were scattered all over the screen. It felt too disorderly. Then I tried letting them gather around the keys and the little message at the bottom. That just felt right.</p>
+        <figure id="gather" data-view="scattered">
+          <svg class="sketch" viewBox="0 0 560 265" role="img" aria-label="Compare the first firefly paths with the ones that gather around the message and Command keys. Six still wander off.">
+            <defs>
+              <linearGradient id="dusk" x2="0" y2="1">
+                <stop stop-color="#132c43"/><stop offset="1" stop-color="#306160"/>
+              </linearGradient>
+              <radialGradient id="halo">
+                <stop stop-color="#fff994" stop-opacity=".85"/><stop offset=".35" stop-color="#ffe464" stop-opacity=".3"/><stop offset="1" stop-color="#ffe464" stop-opacity="0"/>
+              </radialGradient>
+              <g id="firefly" stroke="none">
+                <circle r="16" fill="url(#halo)"/><circle r="2.4" fill="#fffabd"/>
+              </g>
+            </defs>
+            <g class="pencil" stroke="none">
+              <rect x="7" y="5" width="546" height="253" rx="14" fill="url(#dusk)"/>
+              <path d="M7 155q47-40 105-18t109 16 132-39 99-2 101-26v149H7Z" fill="#22464a"/>
+              <path d="M7 131q50-13 98 18t87 17 103 4 120-7 138-24v105q0 14-14 14H21q-14 0-14-14Z" fill="#163340"/>
+            </g>
+            <g fill="#2f5259" stroke="#aed5cb" stroke-width="1.5">
+              <rect x="110" y="193" width="42" height="34" rx="6"/><rect x="408" y="193" width="42" height="34" rx="6"/>
+            </g>
+            <g fill="#fff5c8" text-anchor="middle" font-size="22">
+              <text x="131" y="218">⌘</text><text class="lettering" x="280" y="218">A little time away.</text><text x="429" y="218">⌘</text>
+            </g>
+            <g class="lights"></g>
+          </svg>
+          <figcaption class="options" role="group" aria-label="Firefly paths">
+            <button data-view="scattered" aria-pressed="true">Scattered</button>
+            <button data-view="gathered" aria-pressed="false">Around the keys</button>
+          </figcaption>
+        </figure>
+      </div>
+      <p id="birds" hidden>The clouds used to drift right off the screen. Stay long enough and you’d run out of sky. Now a cloud that leaves on one side comes back on the other.</p>
+      <p id="stars" hidden>The meteor shower lasts eleven seconds. The hard part was deciding what the sky should do for the rest of the night. Each star now twinkles in its own time.</p>
+      <p id="moon" hidden>The ring of light around the pointer started as a photograph of the Moon. And the extra session? We moved the Moon from 1,000 to 1,001 as a nod to <cite>A Thousand and One Nights</cite>.</p>
+    </div>
+  </section>
+  <article id="leaves">
+    <div>
+      <h2>What does a leaf sound like?</h2>
+      <p>The first time we gave each leaf a little flutter, we got a fly. Listen for the quick beat of wings.</p>
+      <p>Now a single gust carries the whole handful. A few dry edges catch on the way past. That’s the crackle you hear.</p>
+    </div>
+    <figure>
+      <svg class="sketch" viewBox="0 0 560 272" role="img" aria-label="A fly loops past three windblown leaves.">
+        <defs>
+          <g id="blade">
+            <path d="M-65 4Q-28-63 66-6Q-2 53-65 4Z" fill="currentColor" stroke="var(--pen)"/>
+            <path d="M-65 4Q-29-2 66-6Q-2 53-65 4" fill="url(#shade)" stroke="none"/>
+            <path d="M-86 10Q-34-4 55-5M-38-2l14-17M-33 0l17 15M-11-2 7-17M-6-3 10 11M19-4l11-8" stroke="var(--pen)" stroke-width="1.8"/>
+          </g>
+        </defs>
+        <g class="pencil">
+          <path d="M25 181Q148 102 206 148C306 222 163 274 158 193Q149 140 280 112" stroke-dasharray="6 10" stroke-width="1.8"/>
+          <g transform="translate(288 107) rotate(-17)">
+            <path d="M-2-2q-29-13-19-24 13-7 21 24m1 0q1-30 14-24 11 9-14 24" fill="var(--wash)"/>
+            <ellipse rx="11" ry="6" fill="currentColor"/><circle cx="10" cy="-2" r="4" fill="currentColor"/>
+            <path d="M18-14q9-6 10-13m-51 16-10-7"/>
+          </g>
+          <path d="M280 187q28-31 63-14t96 12M318 143q29-4 49 10m64-42 69-26m-67 17 42-19M66 197q20-16 34-17" stroke-width="1.5"/>
+          <use href="#blade" color="#e5a84e" transform="translate(118 99) rotate(23) scale(.96)"/>
+          <use href="#blade" color="#cb693b" transform="translate(414 76) rotate(-36)"/>
+          <use href="#blade" color="#b4a445" transform="translate(445 206) rotate(15) scale(1.13)"/>
+        </g>
+        <g class="annotation">
+          <text x="144" y="46" transform="rotate(-5 144 46)">wrong wings!</text>
+          <path d="M244 44q13 4 22 22m-12-5 12 6 1-13"/>
+        </g>
+      </svg>
+      <figcaption class="sounds" role="group" aria-label="Compare the Autumn sounds">
+        <button data-sound="first" aria-pressed="false">First try</button>
+        <button data-sound="current" aria-pressed="false">In Hush</button>
+      </figcaption>
+      <audio id="first" preload="none" src="first-leaves.mp3"></audio>
+      <audio id="current" preload="none" src="autumn.mp3"></audio>
+      <span class="audio-status" role="status"></span>
+    </figure>
+  </article>
+  <article id="ticket">
+    <div>
+      <h2>How far is a tear?</h2>
+      <p>For a little while, Home was a desk covered in paper. The desk went away. The ticket stayed, and its stub got a hinge.</p>
+      <p>In Hush, the bottom corner holds on while the top peels away. Pull more than 70 points and the stub comes off. Let go sooner and it springs back.</p>
+    </div>
+    <figure>
+      <button id="tear" aria-pressed="false" aria-label="Tear off the ticket stub">
+        <svg class="sketch" viewBox="0 0 540 310" aria-hidden="true">
+          <g transform="rotate(-6 260 155)">
+            <g class="pencil">
+              <path d="M47 61l323 6v181L46 239q3-18-15-20L29 78q18 1 18-17Z" fill="#f3e7c7"/>
+              <path d="M48 68l310 6m-2 163-307-7m-11-18 1-111" stroke="#99643a" stroke-width="1.5"/>
+              <path d="M54 83l293 5-1 35-292-5Z" fill="#315166"/>
+              <text class="lettering" x="85" y="109" fill="#fff5dc" transform="rotate(1 85 109)">A trip through time</text>
+              <path d="M55 132l57 1-1 66-57-1zM132 133l56 1v67l-57-2zM208 135h56l-1 67-56-1zM284 137l55 1v66l-56-1Z" stroke="#7b573a" stroke-dasharray="3 5"/>
+              <path d="M61 139l45 1-1 53-45-1Z" fill="#87a07a"/>
+              <path d="M68 184l30-37m-17 20 1-16m3 13 14-1" stroke="#273d3f"/>
+              <path d="M139 140l43 1-1 54-44-2Z" fill="#599495"/>
+              <path d="M158 150l1 25-14 1Zm4 4 12 20-11 1Z" fill="#fffae7" stroke="#fffae7"/>
+              <path d="M146 182l28-1-5 5h-17Z" fill="#254151"/>
+              <path d="M213 141l46 1-1 55-46-2Z" fill="#cd7859"/>
+              <path d="M225 183q-9-26 26-35-1 26-26 35Z" fill="#f3c55f"/>
+              <path d="M290 144h43v54l-43-1Z" fill="#384e68"/>
+              <path d="M311 155v31m-13-24 26 16m-26 0 26-16" stroke="#fff4dd"/>
+              <path d="M60 215l279 6" stroke-dasharray="1 9" stroke-width="5"/>
+            </g>
+            <g class="stub">
+              <path d="M370 67l84 2q-2 19 16 19l-1 142q-17 0-17 20l-82-2" fill="#f3e7c7"/>
+              <path d="M376 79l-1 153" stroke-dasharray="5 6" stroke="#866149"/>
+              <path d="M397 85l2 151m6-149 2 149" stroke="#b6563c" stroke-width="4"/>
+              <text class="lettering" x="0" y="0" transform="translate(427 158) rotate(91)" text-anchor="middle" fill="#213f4c">admit one</text>
+            </g>
+          </g>
+          <g class="annotation">
+            <text x="146" y="302" transform="rotate(-4 146 302)">last bit to let go</text>
+            <path d="M301 287q57-4 74-43l-16 8m16-8-2 19"/>
+          </g>
+        </svg>
+        <span>Tear the stub</span>
+      </button>
+    </figure>
+  </article>
+  <aside class="keys">
+    <svg class="sketch" viewBox="0 0 205 87" aria-hidden="true">
+      <g class="pencil" fill="#efbfb2" stroke-width="1.9" transform="rotate(-6 96 41)">
+        <path d="M18 15h38q7 0 7 9v35q0 8-7 8H16q-7 0-7-8V23q0-8 9-8Z"/>
+        <path d="M80 17h37q9 0 9 10v33q0 8-8 8H79q-7 0-7-8V26q0-9 8-9Z" fill="#eddd8a"/>
+        <path d="M142 19h36q10 0 10 8v34q0 8-9 8h-38q-6 0-6-9V26q0-7 7-7Z" fill="#9eaed6"/>
+        <path d="M12 56q0 5 7 5h35q6 0 6-5m15 1q0 5 6 5h36q5 0 6-4m15 1q0 5 6 5h35q6 0 6-4" fill="none" stroke="#465161"/>
+        <text x="22" y="48" stroke="none" fill="#274455" font-size="29">⌘</text>
+        <text x="86" y="49" stroke="none" fill="#274455" font-size="29">⌘</text>
+        <text x="149" y="51" stroke="none" fill="#274455" font-size="29">⌘</text>
+      </g>
+    </svg>
+    <p>The keys follow the window’s colours by default. You can have them match the Mac on your desk instead.</p>
+  </aside>
+  <article id="launch" data-view="now">
+    <div>
+      <h2>The keyboard was waiting for the speakers.</h2>
+      <p>How soon can you start wiping if you’ve already got a cloth in your hand? We timed it. Hush could spend 83 milliseconds just getting ready to turn down the music.</p>
+      <p>Now Hush draws the strip while macOS brings it forward. If you’ve already granted audio access, Hush can pause the keys first and let the music fade a moment later.</p>
+      <p>We timed two launches after the change. Hush paused the keys 128 milliseconds after the first request and 142 after the second.</p>
+    </div>
+    <figure>
+      <svg class="sketch" viewBox="0 0 560 276" role="img" aria-labelledby="launch-caption">
+        <g class="pencil">
+          <g transform="translate(57 146) rotate(-13)">
+            <path d="M-21-38L29 3 6 6 15 35 1 40-9 10-25 25Z" fill="var(--wash)"/>
+            <path d="M-24-53l-3-18m-14 25-16-12m16 30-22 2m62-21L13-65"/>
+          </g>
+          <path d="M103 145q15-4 36-2l-11-8m11 8-10 9M325 144q17 4 35-1l-11-7m11 7-11 9"/>
+          <g class="sound-study">
+            <g transform="translate(454 143) rotate(7)" stroke="#234356">
+              <path d="M-62-56Q-63-66-50-66L35-63Q44-63 44-53L42 61Q41 71 30 71L-52 69Q-65 68-64 57Z" fill="#db995e"/>
+              <path d="M44-57 60-47 57 59 39 68Z" fill="#a86740"/>
+              <path d="M44-57 60-47 57 59 39 68Z" fill="url(#shade)"/>
+              <circle cx="-10" cy="-35" r="13" fill="#4a6974"/><circle cx="-10" cy="-35" r="5" fill="#f3e7c7"/>
+              <circle cx="-10" cy="21" r="37" fill="#345567"/><circle cx="-10" cy="21" r="30" fill="#7fa5a4"/>
+              <circle cx="-10" cy="21" r="12" fill="#efcb83"/>
+              <path d="M-34 13q3-10 14-14m-35-55h3m81 3h3m-88 110h3m79 4h3"/>
+            </g>
+            <path transform="translate(0 -14)" d="M521 94l3-32 19-4-1 26m-21 10q-12-5-13 3t13-3m21-10q-13-5-13 3t13-3"/>
+            <text class="lettering" x="450" y="252" fill="currentColor" text-anchor="middle" transform="rotate(3 450 252)">softer music</text>
+          </g>
+          <g class="keys-study">
+            <g transform="translate(231 149) rotate(-7)" stroke="#234356">
+              <path d="M-82-36Q-82-46-72-46L71-44Q82-44 82-33L81 35Q81 47 69 47L-72 45Q-83 45-83 35Z" fill="#8fc2c0"/>
+              <path d="M-83 33Q-82 40-74 40L70 41Q79 40 81 33"/>
+              <g fill="#fff9e8" stroke-width="1.8">
+                <path id="key-row" d="M-71-33h18v16h-18Zm24 0h18v16h-18Zm24 0h18v16h-18Zm24 0h18v16H1Zm24 0h18v16H25Zm24 0h20v16H49Z"/>
+                <use href="#key-row" x="2" y="23"/>
+                <path d="M-68 13h20v16h-20Zm27 0h79v16h-79Zm86 0h23v16H45Z"/>
+              </g>
+              <path d="M-66-25h7m19 1h6m17 1h5m21 0h6m17 1h6m18-1h6m-125 24h9m17-1h5m17-1h6m18 2h7m19-1h5m16 0h7" stroke-width="1.5"/>
+            </g>
+            <text class="lettering" x="237" y="242" fill="currentColor" text-anchor="middle" transform="rotate(-4 237 242)">quiet keys</text>
+          </g>
+          <text class="lettering" x="58" y="230" fill="currentColor" text-anchor="middle">open</text>
+        </g>
+        <g class="annotation" transform="rotate(-5 214 47)">
+          <text x="114" y="43" class="wait-note">still waiting…</text>
+          <text x="100" y="43" class="ready-note">start wiping here</text>
+          <path class="ready-note" d="M269 40q31 3 18 46l-7-15m7 15 12-14"/>
+          <path class="wait-note" d="M229 37q31 0 17 31l-4-12m4 12 13-8"/>
+        </g>
+      </svg>
+      <figcaption>
+        <div class="options" role="group" aria-label="Compare startup order">
+          <button data-view="early" aria-pressed="false">Before</button>
+          <button data-view="now" aria-pressed="true">Now</button>
+        </div>
+        <span id="launch-caption" aria-live="polite">The keys can go quiet first. The music follows.</span>
+      </figcaption>
+    </figure>
+  </article>
+  <article id="radio">
+    <div>
+      <h2>Was there ever going to be a radio?</h2>
+      <p>Maybe there still will be.</p>
+      <p>I was listening to Lofi Girl while I worked on the part of Hush that muffles the sounds coming from your Mac. And I thought, <q>It would be so convenient for the music to just be where I feel calm.</q></p>
+      <p>Just instrumental lo-fi, I think. Or a little jazz.</p>
+    </div>
+    <figure>
+      <svg class="sketch" viewBox="0 0 560 338" role="img" aria-label="An idea for someday. A little red portable radio with a long aerial and a dial between lo-fi and jazz.">
+        <defs>
+          <pattern id="grille" width="12" height="10" patternUnits="userSpaceOnUse">
+            <g fill="#385460" stroke="none"><circle cx="3" cy="3" r="2"/><circle cx="9" cy="8" r="2"/></g>
+          </pattern>
+          <pattern id="scale" width="13" height="19" patternUnits="userSpaceOnUse">
+            <path d="M1 0v12m6-12v6" stroke="#ffe7ad" stroke-width="1.5"/>
+          </pattern>
+        </defs>
+        <g class="pencil" stroke="#234356" transform="rotate(-3 266 220)">
+          <path d="M64 311q149-8 393-3l11 9H81Z" stroke="none" fill="url(#shade)"/>
+          <path d="M102 288v19h39v-19m213 0v21h37v-21" fill="#355162"/>
+          <path d="M119 111 33 8m93 101L40 7" stroke="var(--pen)"/>
+          <circle cx="36" cy="7" r="5" fill="#df9950"/>
+          <path d="M160 111V78Q161 57 183 57h133q16 1 17 20v38h-13V81q0-9-10-10H183q-9-1-10 10v30Z" fill="#bc784b"/>
+          <path d="M183 62h127m-137 36h-13m162-1h10" stroke="#fdd79c"/>
+          <path d="M96 112v-14h28v14m215 0V94h16v16m6 0V98h14v14m7 0V98h14v13" fill="#e8b464"/>
+          <path d="M95 108l326 1q26 0 30 25l-1 135q-2 27-26 28l-335-1q-24-1-24-30l1-132q1-23 29-26Z" fill="#ac503b"/>
+          <path d="M95 108h302q29 1 29 28l-2 133q1 27-25 27H86q-24-1-23-27l1-132q-1-29 31-29Z" fill="#db7855"/>
+          <path d="M82 187V144q0-18 17-17l289 1q17 0 18 17v127H82Z" fill="#fbe1ad"/>
+          <path d="M95 143h296l-1 40H96Z" fill="#254955"/>
+          <path d="M101 150h283v16H101Z" stroke="none" fill="url(#scale)"/>
+          <path d="M267 143l-2 40" stroke="#ff9d67" stroke-width="4"/>
+          <g class="lettering" fill="#fff3cd"><text x="114" y="179" font-size="21">lo-fi</text><text x="325" y="178" font-size="21">jazz</text></g>
+          <path d="M96 197h171v60H96Z" stroke="none" fill="url(#grille)"/>
+          <g fill="#f8cb78"><circle cx="307" cy="229" r="23"/><circle cx="368" cy="228" r="23"/></g>
+          <g fill="#ffefc9"><circle cx="304" cy="225" r="21"/><circle cx="365" cy="224" r="21"/></g>
+          <path d="M294 208l5 10m79-12-7 11" stroke-width="4"/>
+          <path d="M75 132q1-13 18-14h191m-210 62-2 90" stroke="#ffbd88"/>
+          <path d="M429 253l15-18m-14 32 14-18m-15 33 15-19m-14 29 10-13" stroke-width="1.5"/>
+        </g>
+        <g class="annotation" transform="rotate(6 414 46)">
+          <text x="352" y="51">maybe someday</text>
+          <path d="M481 64q48 53-8 101m-2-19 1 20 18-4"/>
+        </g>
+      </svg>
+    </figure>
+  </article>
+  <p class="closing">Hush is still a side project. But somewhere along the way, once the themes came in, it got a little too big to keep to myself.</p>
+</main>
+<footer><span class="brand">Hush</span><a data-page href="../index.html">Back to Hush</a></footer>
+</body>
+</html>

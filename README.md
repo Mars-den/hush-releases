@@ -18,3 +18,15 @@ The app's Check for Updates reads [`update.json`](update.json):
 - `notes` is a short line shown with the update.
 
 To announce a release: publish it under Releases, then update `update.json` to match.
+
+## Gift page
+
+[Open Hush](https://mars-den.github.io/hush-releases/). The app creates links
+to [the gift page](https://mars-den.github.io/hush-releases/gift/). The gift
+travels in the URL fragment. Anyone with the full link can read the note.
+
+Pages publishes only the static files in `site/`. When publishing a stable
+release, attach the approved, notarized Mac download as `Hush.zip`. The Pages
+workflow enables the download button when that file exists on the latest
+stable release. If assets change after publication, run **Publish Hush gift
+page** again. The release feed is managed separately.

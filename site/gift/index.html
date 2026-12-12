@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A gift of Hush">
+  <meta property="og:description" content="A little time away, wrapped up for you. Open your gift on a Mac.">
+  <meta property="og:image" content="https://mars-den.github.io/hush-releases/share.png">
+  <meta property="og:image:alt" content="Hush for Mac with a pigeon asleep on a keyboard beside a sealed letter">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>A gift of Hush</title>
+  <script src="../appearance.js"></script>
+  <link rel="stylesheet" href="gift.css">
+  <script defer src="gift.js"></script>
+</head>
+<body>
+<main>
+  <div class="table" aria-hidden="true">
+    <div class="parcel">
+      <div class="postcard">
+        <div class="address" id="address">For you</div>
+        <svg class="post" viewBox="0 0 180 106" fill="none">
+          <g transform="translate(95 7)">
+            <path d="M0 0h73v88H0z" fill="#fffdf3" stroke="#fffdf3" stroke-width="6" stroke-dasharray="4.3 3"/>
+            <path d="M4 4h65v80H4z" fill="#284c66"/>
+            <path d="M4 60q11-3 20 0t21 0t24 0v24H4" fill="#438580"/>
+            <path d="M4 67q11-3 20 0t21 0t24 0M4 74q11-3 20 0t21 0t24 0" stroke="#bed0bb"/>
+            <path d="M39 21v31H21zM42 31l12 21H42z" fill="#fff4d8"/>
+            <path d="M18 54h40l-5 5H25zM38 21l-10 3 10 2" fill="#e49a5e"/>
+            <path d="M57 12a8 8 0 1 0 6 12 9 9 0 0 1-6-12" fill="#ffe2a6"/>
+            <text x="9" y="16" font-family="Georgia" font-size="9" fill="#fff4d8">Hush</text>
+          </g>
+          <g transform="rotate(-9 64 55)" stroke="#394a54" stroke-width="1.25" opacity=".53">
+            <circle cx="69" cy="58" r="31"/><circle cx="69" cy="58" r="27"/>
+            <path d="M0 43q12-6 28 0t28 0t28 0t28 0t28 0M0 50q12-6 28 0t28 0t28 0t28 0t28 0M0 57q12-6 28 0t28 0t28 0t28 0t28 0M0 64q12-6 28 0t28 0t28 0t28 0t28 0"/>
+          </g>
+        </svg>
+      </div>
+      <div class="wrap">
+        <div class="letter"><div class="pocket"></div><div class="flap"></div>
+          <div class="seal"><img id="wax" alt="" src="seals/rose.png"><span id="initial">h</span></div>
+        </div>
+        <div class="box" hidden><div class="ribbon"></div><div class="bow"></div></div>
+      </div>
+    </div>
+  </div>
+  <section>
+    <a data-page class="wordmark" href="../index.html" aria-label="About Hush">Hush</a>
+    <div class="copy">
+      <h1 id="title">A gift of Hush</h1>
+      <p id="description">To find your gift, open the full link from your message.</p>
+      <p id="waiting" hidden>Hush isn’t available to download yet.</p>
+      <a class="primary" id="download" hidden>
+        <span>Download for Mac</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+      </a>
+      <div id="actions" hidden>
+        <p id="install" hidden role="status">Unzip Hush, move it to Applications, then return here to open your gift.</p>
+        <div class="open-line" id="open-line">
+          <span id="already">Already installed?</span>
+          <a id="open"><span>Open your gift</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-7 10 7v12H2zM2 9l10 7 10-7M2 21l8-6m12 6-8-6"/></svg>
+          </a>
+        </div>
+        <div class="fallback">
+          <button type="button" id="share" class="primary" hidden>Share with my Mac</button>
+          <button type="button" id="copy">Copy gift link</button>
+          <span id="status" role="status">Use <strong>Paste Gift Link</strong> in Hush to open it manually.</span>
+          <input id="manual" hidden readonly aria-label="Gift link to copy">
+        </div>
+      </div>
+    </div>
+    <footer>macOS 14 or later<span id="local" hidden>Local preview</span></footer>
+  </section>
+</main>
+</body>
+</html>
